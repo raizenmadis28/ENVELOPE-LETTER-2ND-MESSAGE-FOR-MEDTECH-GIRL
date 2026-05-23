@@ -1,0 +1,101 @@
+<div id="final-surprise" style="text-align: center; font-family: 'Poppins', sans-serif; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 80vh;">
+
+    <div id="sunflower-step">
+        <h2 style="color: #800000; font-size: 18px; margin-bottom: 20px;">Click the sunflower for your birthday surprise! 🌻</h2>
+        <button onclick="showHeart()" style="background: none; border: none; font-size: 100px; cursor: pointer; transition: transform 0.3s;">🌻</button>
+    </div>
+
+    <div id="heart-step" style="display: none; flex-direction: column; align-items: center;">
+        <h2 style="color: #800000; font-size: 18px; margin-bottom: 20px;">May mensahe ako para sa'yo... i-click ang puso ❤️</h2>
+        <button onclick="openLetter()" style="background: none; border: none; font-size: 120px; cursor: pointer; animation: heartbeat 1.5s infinite;">❤️</button>
+    </div>
+
+    <div id="message-step" style="display: none; width: 100%; max-width: 450px; background: white; border: 3px solid #800000; border-radius: 12px; padding: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); text-align: left; position: relative;">
+        
+        <h3 style="font-size: 22px; color: #800000; margin-top: 0; margin-bottom: 15px; border-bottom: 2px solid #FFD700; padding-bottom: 10px;">To: Mary Angeline C. Magnaye 🩺</h3>
+        
+        <div style="max-height: 50vh; overflow-y: auto; padding-right: 10px;" id="message-content">
+            <p style="font-size: 18px; line-height: 1.6; color: #27272a; margin: 0;">
+                Happy 20th Birthday, Future RMT Mary Angeline C. Magnaye! 🎂 😊 🩵<br><br>
+                Pasensya na, ako 'yung naging patient sa lab report mo. Gusto ko lang sabihin na best wishes sa'yo bilang friend mo since SHS. Wish ko na maabot mo lahat ng pangarap mo at maging RMT ka na soon. Alam kong kayang-kaya mo 'yan! ✨ 🌸 🩷<br><br>
+                Salamat sa pagiging mapangalaga na kaibigan. Tulad nga ng nasa diagnosis... miss na kita. Enjoy your day! 🌻 🩵<br><br>
+                As your patient, isa lang ang hiling ko... sana mapansin mo ako kahit college na tayo. 🌹🩵🩷<br><br>
+                Love,<br><strong>Renee Benedikt S. Madis 🌻</strong>
+            </p>
+        </div>
+
+        <button onclick="showReplyBox()" style="margin-top: 25px; width: 100%; background: #FFD700; color: #800000; border: none; padding: 15px; font-weight: bold; font-size: 16px; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">Send a Reply to RB 💌</button>
+    </div>
+
+    <div id="reply-step" style="display: none; width: 100%; max-width: 450px; background: white; border: 3px solid #800000; border-radius: 12px; padding: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); text-align: left; position: relative;">
+        
+        <h3 style="font-size: 20px; color: #800000; margin-top: 0; margin-bottom: 15px;">Your Message for RB:</h3>
+        
+        <textarea id="angelineReply" rows="5" placeholder="Type your reply here..." style="width: 100%; padding: 15px; font-size: 16px; font-family: 'Poppins', sans-serif; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; resize: none;"></textarea>
+        
+        <button onclick="sendReply()" style="margin-top: 20px; width: 100%; background: #800000; color: white; border: none; padding: 15px; font-weight: bold; font-size: 16px; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.2);">Send Message 🚀</button>
+        
+        <button onclick="backToLetter()" style="margin-top: 10px; width: 100%; background: transparent; color: #800000; border: 1px solid #800000; padding: 10px; font-weight: bold; font-size: 14px; border-radius: 8px; cursor: pointer;">Back to Letter</button>
+    </div>
+
+</div>
+
+<style>
+    @keyframes heartbeat {
+        0% { transform: scale(1); }
+        14% { transform: scale(1.15); }
+        28% { transform: scale(1); }
+        42% { transform: scale(1.15); }
+        70% { transform: scale(1); }
+    }
+    #message-content::-webkit-scrollbar { width: 8px; }
+    #message-content::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
+    #message-content::-webkit-scrollbar-thumb { background: #800000; border-radius: 4px; }
+    #message-content::-webkit-scrollbar-thumb:hover { background: #5a0000; }
+    
+    textarea:focus { outline: none; border-color: #800000; box-shadow: 0 0 5px rgba(128,0,0,0.3); }
+</style>
+
+<script>
+    function showHeart() {
+        document.getElementById('sunflower-step').style.display = 'none';
+        document.getElementById('heart-step').style.display = 'flex';
+    }
+
+    function openLetter() {
+        document.getElementById('heart-step').style.display = 'none';
+        document.getElementById('message-step').style.display = 'block';
+    }
+
+    function showReplyBox() {
+        document.getElementById('message-step').style.display = 'none';
+        document.getElementById('reply-step').style.display = 'block';
+    }
+
+    function backToLetter() {
+        document.getElementById('reply-step').style.display = 'none';
+        document.getElementById('message-step').style.display = 'block';
+    }
+
+    function sendReply() {
+        const replyText = document.getElementById('angelineReply').value;
+        
+        if(replyText.trim() === "") {
+            alert("Please type a message first! 😊");
+            return;
+        }
+
+        // Updated Email Address
+        const yourEmail = "reneemadis28@gmail.com"; 
+        const subject = encodeURIComponent("Reply from Angeline - Reviewer App");
+        const body = encodeURIComponent(replyText);
+        
+        window.location.href = `mailto:${yourEmail}?subject=${subject}&body=${body}`;
+        
+        setTimeout(() => {
+            alert("Salamat, Angeline! Message ready to send. 😊");
+            document.getElementById('angelineReply').value = ""; 
+            backToLetter(); 
+        }, 1000);
+    }
+</script>
